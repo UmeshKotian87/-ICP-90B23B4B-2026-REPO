@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snip | URL Shortener</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f0c08'/%3E%3Cpath d='M9 16h14M17 10l6 6-6 6' stroke='%23c9a24a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand">Snip<b>.</b></span>
+    <span class="muted">Short links with analytics</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Make long links short</h1>
+      <p>Paste a link, choose how long it should live, and see who clicks it.</p>
+    </section>
+
+    <section class="card">
+      <form id="create-form" novalidate>
+        <label>Long URL
+          <input id="url" type="text" inputmode="url" autocomplete="off" placeholder="https://example.com/a/very/long/page" required>
+        </label>
+
+        <div class="row">
+          <label>Custom alias <span class="muted">(optional)</span>
+            <div class="alias">
+              <span id="alias-prefix"></span>
+              <input id="alias" type="text" maxlength="30" autocomplete="off" placeholder="my-brand">
+            </div>
+            <small id="alias-status" class="hint" aria-live="polite"></small>
+          </label>
+
+          <label>Expires
+            <select id="expires">
+              <option value="never">Never</option>
+              <option value="1h">In 1 hour</option>
+              <option value="1d">In 1 day</option>
+              <option value="7d">In 7 days</option>
+              <option value="30d">In 30 days</option>
+              <option value="custom">Pick a date and time</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <label id="custom-date-wrap" hidden>Expiry date and time
+            <input id="custom-date" type="datetime-local">
+          </label>
+          <label>Click limit <span class="muted">(optional)</span>
+            <input id="max-clicks" type="number" min="1" max="1000000" placeholder="Unlimited">
+          </label>
+        </div>
+
+        <button class="btn" id="create-btn">Shorten link</button>
+        <p id="form-error" class="error" role="alert"></p>
+      </form>
+
+      <div id="result" class="result" hidden aria-live="polite"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Your links</h2>
+        <input id="search" type="search" placeholder="Search your links" aria-label="Search your links">
+      </div>
+      <div id="links"></div>
+      <nav id="pager" class="pager" aria-label="Pages"></nav>
+    </section>
+  </main>
+
+  <dialog id="stats-dialog" aria-label="Link analytics">
+    <div id="stats-body"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
